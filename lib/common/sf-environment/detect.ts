@@ -80,7 +80,7 @@ export type ExecFn = (
 
 export async function detectCli(exec: ExecFn): Promise<CliInfo> {
   try {
-    const result = await exec("sf", ["--version"], { timeout: 10_000 });
+    const result = await exec("sf", ["--version"], { timeout: 60_000 });
     if (result.code !== 0) {
       return { installed: false };
     }
