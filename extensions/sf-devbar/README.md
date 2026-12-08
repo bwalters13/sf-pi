@@ -6,7 +6,8 @@ SF DevBar renders two non-blocking Salesforce-oriented terminal surfaces:
 
 - a **top bar** with SF Pi branding, model and thinking level, workspace, Git
   state, context usage, optional session name, and non-default image width;
-- a **bottom bar** with active gateway usage, SF Pi package count, Salesforce DX
+- a **bottom bar** with full-session LLM cost (hidden at $0), active gateway
+  usage, SF Pi package count, Salesforce DX
   project indicator and effective default org, plus Slack and SF Docs readiness
   when useful.
 

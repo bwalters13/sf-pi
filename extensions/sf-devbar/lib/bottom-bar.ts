@@ -3,12 +3,13 @@
  * Bottom bar renderer — custom footer displayed below the text editor.
  *
  * Segments in order (left-aligned):
- *   1.  LLM gateway monthly cost
- *   2.  SF Pi package count
- *   3.  Default org + type and provenance, with an SFDX project indicator when applicable
+ *   1.  Full-session LLM cost (hidden when zero)
+ *   2.  LLM gateway monthly cost
+ *   3.  SF Pi package count
+ *   4.  Default org + type and provenance, with an SFDX project indicator when applicable
  *
  * Right-aligned:
- *   4.  Slack and SF Docs connection pills
+ *   5.  Slack and SF Docs connection pills
  *
  * Token usage, connection status, and SF CLI version/freshness are
  * intentionally omitted — the top bar context window and SF Welcome already
@@ -23,6 +24,7 @@ import { normalizeAnsiForTerminal } from "../../../lib/common/color-policy.ts";
 import type { ConfigInfo, OrgType } from "../../../lib/common/sf-environment/types.ts";
 import { glyph, resolveGlyphMode, type GlyphMode } from "../../../lib/common/glyph-policy.ts";
 import { DEFAULT_DEVBAR_COLORS, type DevbarColors } from "./colors.ts";
+import { formatSessionCost } from "./session-cost.ts";
 
 // -------------------------------------------------------------------------------------------------
 // Types
@@ -42,6 +44,8 @@ const LEFT_STATUS_ORDER = ["sf-llm-gateway", "sf-pi"];
 const RIGHT_STATUS_KEYS = new Set(["sf-slack-status", "sf-docs-status"]);
 
 export type BottomBarState = {
+  /** Full-session LLM cost in USD, as Pi's footer would show it. */
+  sessionCost?: number;
   /** Org alias or username. */
   orgName?: string;
   /** Org type for badge rendering. */
@@ -104,7 +108,11 @@ export function renderBottomBarParts(
   // --- Left side ---
   const leftSegments: string[] = [];
 
-  // 1–2. Extension statuses use a fixed order so cost stays leftmost and
+  // 1. Session cost replaces the cost readout Pi's built-in footer would show.
+  const sessionCost = formatSessionCost(state.sessionCost);
+  if (sessionCost) leftSegments.push(theme.fg("muted", `${sessionCost} session`));
+
+  // 2–3. Extension statuses use a fixed order so gateway cost comes first and
   // package health stays next, regardless of footerData map insertion order.
   if (state.extensionStatuses?.size) {
     for (const key of LEFT_STATUS_ORDER) {

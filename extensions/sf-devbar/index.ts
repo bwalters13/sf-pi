@@ -4,7 +4,7 @@
  *
  * Bespoke Salesforce developer status bar with two rendering surfaces:
  *   - Top bar (widget above editor): model, thinking, folder, git, context window
- *   - Bottom bar (custom footer): default org, monthly budget, extensions
+ *   - Bottom bar (custom footer): session cost, default org, monthly budget, extensions
  *
  * All data sources are async and non-blocking. Bars render immediately with
  * cached/partial data and fill in as results arrive.
@@ -63,6 +63,7 @@ import {
 import { renderTopBarLine, type TopBarState } from "./lib/top-bar.ts";
 import { toDevbarRuntimeFacts } from "./lib/runtime-facts.ts";
 import { renderBottomBarParts, type BottomBarState } from "./lib/bottom-bar.ts";
+import { getSessionCost } from "./lib/session-cost.ts";
 import {
   extractSfEnvironmentEntries,
   selectDisplayOrgEnvironment,
@@ -223,6 +224,7 @@ export default function sfDevBar(pi: ExtensionAPI) {
     refreshDevbarSettings(ctx.cwd);
     const orgEnv = displayEnv ?? env;
     return {
+      sessionCost: getSessionCost(ctx.sessionManager),
       orgName: env?.config?.targetOrg ?? orgEnv?.org?.alias ?? orgEnv?.org?.username,
       defaultSource: env?.config?.location,
       orgType: orgEnv?.org?.orgType,

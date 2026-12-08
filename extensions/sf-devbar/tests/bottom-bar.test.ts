@@ -197,6 +197,19 @@ describe("renderBottomBarParts", () => {
     expect(right).not.toContain("💰 $665.52/∞");
   });
 
+  it("shows session cost first on the left and hides it at zero", () => {
+    const extStatuses = new Map([["sf-llm-gateway", "💰 $12.34/∞"]]);
+    const { left } = renderBottomBarParts(
+      makeState({ sessionCost: 0.42, extensionStatuses: extStatuses }),
+      stubTheme,
+    );
+    expect(left).toContain("[muted:$0.42 session]");
+    expect(left.indexOf("$0.42 session")).toBeLessThan(left.indexOf("💰 $12.34/∞"));
+
+    const zero = renderBottomBarParts(makeState({ sessionCost: 0 }), stubTheme);
+    expect(zero.left).not.toContain("session");
+  });
+
   it("orders bottom-left segments as cost, packages, then SFDX org", () => {
     const extStatuses = new Map([
       ["sf-pi", "📦 SF Pi Packages: 11/11 extensions"],
