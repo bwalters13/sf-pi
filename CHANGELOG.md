@@ -7,6 +7,73 @@ and this project adheres to [Semantic Versioning 2.0.0](https://semver.org/spec/
 
 ## Unreleased
 
+## [0.369.1](https://github.com/salesforce/sf-pi/compare/v0.369.0...v0.369.1) (2026-12-28)
+
+
+### Bug Fixes
+
+* **deps:** adopt @salesforce/apex-node 10 ([#1030](https://github.com/salesforce/sf-pi/issues/1030)) ([cde0842](https://github.com/salesforce/sf-pi/commit/cde0842abbd913176d913021611217e352925aee))
+
+## [0.369.0](https://github.com/salesforce/sf-pi/compare/v0.368.6...v0.369.0) (2026-12-28)
+
+
+### Features
+
+* **sf-session-insights:** add on-demand session token report ([#989](https://github.com/salesforce/sf-pi/issues/989)) ([852f35d](https://github.com/salesforce/sf-pi/commit/852f35d6378af9ebd2d114bff4528c8d566bf50a)), refs [#986](https://github.com/salesforce/sf-pi/issues/986)
+
+## [0.368.6](https://github.com/salesforce/sf-pi/compare/v0.368.5...v0.368.6) (2026-12-28)
+
+
+### Bug Fixes
+
+* **security:** close CodeQL findings in canvas, screenshot, and sweep code ([#1025](https://github.com/salesforce/sf-pi/issues/1025)) ([e9f8787](https://github.com/salesforce/sf-pi/commit/e9f878797de2bef801b660c2bf95bc1991d4499a))
+
+## [0.368.5](https://github.com/salesforce/sf-pi/compare/v0.368.4...v0.368.5) (2026-12-28)
+
+
+### Bug Fixes
+
+* **deps:** bump @salesforce/source-deploy-retrieve ([#1020](https://github.com/salesforce/sf-pi/issues/1020)) ([8e4b13d](https://github.com/salesforce/sf-pi/commit/8e4b13da83193c27f70c8083cbefc92b78d1dbb6))
+
+## [0.368.4](https://github.com/salesforce/sf-pi/compare/v0.368.3...v0.368.4) (2026-12-28)
+
+
+### Bug Fixes
+
+* **deps-dev:** bump typescript-eslint ([#1021](https://github.com/salesforce/sf-pi/issues/1021)) ([100b28b](https://github.com/salesforce/sf-pi/commit/100b28b8dd218fb17e91bfbaf8b308fc9330c44a))
+
+## [0.368.3](https://github.com/salesforce/sf-pi/compare/v0.368.2...v0.368.3) (2026-12-28)
+
+
+### Bug Fixes
+
+* **sf-pi-manager:** share doctor registry across extension module copies ([#991](https://github.com/salesforce/sf-pi/issues/991)) ([c212fc4](https://github.com/salesforce/sf-pi/commit/c212fc4a4dada86d22159c7261f968c5a77a3780)), refs [#990](https://github.com/salesforce/sf-pi/issues/990)
+
+## [0.368.2](https://github.com/salesforce/sf-pi/compare/v0.368.1...v0.368.2) (2026-12-28)
+
+
+### Bug Fixes
+
+* **deps:** refresh dependencies and group the Agent Script toolchain ([#1017](https://github.com/salesforce/sf-pi/issues/1017)) ([fe1cc47](https://github.com/salesforce/sf-pi/commit/fe1cc47c9686aa3d026e5fc47fcf81c8202f9b2a))
+
+## [0.368.1](https://github.com/salesforce/sf-pi/compare/v0.368.0...v0.368.1) (2026-12-28)
+
+
+### Bug Fixes
+
+* **deps:** bump the actions-minor-and-patch group across 1 directory with 8 updates ([#1014](https://github.com/salesforce/sf-pi/issues/1014)) ([42fce76](https://github.com/salesforce/sf-pi/commit/42fce76992d54879511113ede98c9410bc64d9c5))
+
+## [0.368.0](https://github.com/salesforce/sf-pi/compare/v0.367.4...v0.368.0) (2026-12-28)
+
+
+### ⚠ BREAKING CHANGES
+
+* **runtime:** SF Pi now requires Pi >=1.11.0 <2.0.0. On older Pi runtimes every SF Pi extension is skipped with repair guidance from `/sf-pi doctor runtime`. Paths with a leading @ now resolve literally.
+
+### Features
+
+* **runtime:** require Pi 1.11.0 and audit Pi 1.12.0 ([#1012](https://github.com/salesforce/sf-pi/issues/1012)) ([9940d58](https://github.com/salesforce/sf-pi/commit/9940d58e57b0638061f9e2b4aad181413242cf8d))
+
 ## [0.367.4](https://github.com/salesforce/sf-pi/compare/v0.367.3...v0.367.4) (2026-12-05)
 
 
