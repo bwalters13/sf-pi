@@ -38,13 +38,18 @@ describe("getSessionCost", () => {
     expect(getSessionCost(session)).toBeCloseTo(0.4, 10);
   });
 
-  it("picks up new entries appended after a previous read", () => {
+  it("picks up new entries through Pi's read-only session API", () => {
     const session = SessionManager.inMemory("/workspace/sf-devbar-cost-growth");
+    const source = {
+      getSessionId: () => session.getSessionId(),
+      getLeafId: () => session.getLeafId(),
+      getEntries: () => session.getEntries(),
+    };
     session.appendMessage(assistant(0.5));
-    expect(getSessionCost(session)).toBeCloseTo(0.5, 10);
+    expect(getSessionCost(source)).toBeCloseTo(0.5, 10);
 
     session.appendMessage(assistant(0.25));
-    expect(getSessionCost(session)).toBeCloseTo(0.75, 10);
+    expect(getSessionCost(source)).toBeCloseTo(0.75, 10);
   });
 
   it("reports zero for a session without priced usage", () => {

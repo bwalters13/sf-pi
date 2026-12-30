@@ -451,7 +451,7 @@
     "entry": "extensions/sf-devbar/index.ts",
     "hasReadme": true,
     "hasTests": true,
-    "srcLoc": 2478
+    "srcLoc": 2479
   },
   {
     "id": "sf-docs",

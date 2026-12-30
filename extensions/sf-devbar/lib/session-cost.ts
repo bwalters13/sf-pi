@@ -8,12 +8,12 @@
  */
 import type { SessionEntry } from "@earendil-works/pi-coding-agent";
 
-/** Public SessionManager read surface needed to compute and memoize cost. */
 export interface SessionCostSource {
   getSessionId(): string;
   getLeafId(): string | null;
-  getEntryCount(): number;
   getEntries(): SessionEntry[];
+  // Pi's read-only extension API does not guarantee this fast path.
+  getEntryCount?(): number;
 }
 
 type UsageLike = { cost?: { total?: unknown } } | undefined;
@@ -60,7 +60,8 @@ let memo: { sessionId: string; leafId: string | null; entryCount: number; cost: 
 export function getSessionCost(source: SessionCostSource): number {
   const sessionId = source.getSessionId();
   const leafId = source.getLeafId();
-  const entryCount = source.getEntryCount();
+  let entries: SessionEntry[] | undefined;
+  const entryCount = source.getEntryCount?.() ?? (entries = source.getEntries()).length;
   if (
     memo &&
     memo.sessionId === sessionId &&
@@ -69,7 +70,7 @@ export function getSessionCost(source: SessionCostSource): number {
   ) {
     return memo.cost;
   }
-  const cost = computeSessionCost(source.getEntries());
+  const cost = computeSessionCost(entries ?? source.getEntries());
   memo = { sessionId, leafId, entryCount, cost };
   return cost;
 }
