@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2027-01-01T07:46:42Z",
+  "source": "github-actions",
+  "privacy": {
+    "activeRuntimeTelemetry": false,
+    "note": "Aggregate GitHub repository metrics only. No sf-pi client or user machine sends this data."
+  },
+  "repository": "bwalters13/sf-pi",
+  "github": {
+    "views": null,
+    "clones": null,
+    "popularReferrers": null,
+    "popularPaths": null,
+    "releases": []
+  }
+}
